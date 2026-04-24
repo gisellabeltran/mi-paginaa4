@@ -1,0 +1,68 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avión Sensor Ultrasónico</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #87CEEB, #E0F7FF);
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      color: navy;
+      margin-top: 20px;
+    }
+
+    #avion {
+      position: absolute;
+      top: 150px;
+      left: 0;
+      font-size: 70px;
+      transition: left 1s linear;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Movimiento del avión según distancia</h1>
+  <div id="avion">✈️</div>
+
+  <script>
+    async function obtenerDato() {
+      try {
+        const response = await fetch("https://api.tago.io/data?variable=distancia", {
+          headers: {
+            "Device-Token": "06f3e9cb-4157-420d-b5dc-6370a97c71d0"
+          }
+        });
+
+        const data = await response.json();
+
+        if (data.length > 0) {
+          const distancia = data[0].value;
+
+          let posicion = distancia * 10;
+
+          if (posicion > window.innerWidth - 100) {
+            posicion = window.innerWidth - 100;
+          }
+
+          document.getElementById("avion").style.left = posicion + "px";
+        }
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    }
+
+    setInterval(obtenerDato, 2000);
+  </script>
+
+</body>
+</html>
